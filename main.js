@@ -534,14 +534,14 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
 
 // ===== BANNER =====
 const banners = [
-  { image: "./img/861826553_122155113501130946_3123151001068508684_n.jpg",
-    title: "Laptop cũ giá tốt", subtitle: "Giảm đến 40% — Bảo hành 6 tháng, đổi mới trong 7 ngày" },
-  { image: "https://picsum.photos/seed/banner-flagship/1600/600",
-    title: "Flagship chính hãng", subtitle: "iPhone · Samsung · Xiaomi — Hàng tuyển chọn, test kỹ" },
-  { image: "https://picsum.photos/seed/banner-camera/1600/600",
-    title: "Máy ảnh chuyên nghiệp", subtitle: "Sony · Canon · Fujifilm — Giá tốt nhất thị trường" },
-  { image: "https://picsum.photos/seed/banner-gear/1600/600",
-    title: "Phụ kiện Gaming", subtitle: "Chuột · Phím cơ · Tai nghe — Chính hãng, BH 3 tháng" }
+  { image: "./img/banner1.jpg",
+    title: "", subtitle: "" },
+  { image: "./img/banner4.jpg",
+    title: "", subtitle: "" },
+  { image: "./img/banner5.jpg",
+    title: "", subtitle: "" },
+  { image: "./img/banner6.jpg",
+    title: "", subtitle: "" }
 ];
 
 const BANNER_AUTOPLAY_MS = 4500;
