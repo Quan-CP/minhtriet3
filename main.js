@@ -534,7 +534,7 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeNav));
 
 // ===== BANNER =====
 const banners = [
-  { image: "https://picsum.photos/seed/banner-laptop/1600/600",
+  { image: "./img/861826553_122155113501130946_3123151001068508684_n.jpg",
     title: "Laptop cũ giá tốt", subtitle: "Giảm đến 40% — Bảo hành 6 tháng, đổi mới trong 7 ngày" },
   { image: "https://picsum.photos/seed/banner-flagship/1600/600",
     title: "Flagship chính hãng", subtitle: "iPhone · Samsung · Xiaomi — Hàng tuyển chọn, test kỹ" },
