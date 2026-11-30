@@ -115,7 +115,9 @@
       </div>`;
   }
 
-  /* ================= SEARCH SUGGEST (hero + filter) ================= */
+  /* ================= SEARCH SUGGEST ================= */
+  let suppressSuggest = false;
+
   function highlightMatch(text, q) {
     if (!q) return esc(text);
     const idx = text.toLowerCase().indexOf(q.toLowerCase());
@@ -125,22 +127,23 @@
       + esc(text.slice(idx + q.length));
   }
 
-    function attachSuggest(input, box, isHero) {
-    if (!input || !box) { console.warn("[suggest] thiếu input hoặc box", {input, box, isHero}); return; }
+  function attachSuggest(input, box, isHero) {
+    if (!input || !box) {
+      console.warn("[suggest] thiếu input hoặc box", { input, box, isHero });
+      return;
+    }
 
-    // ⚡ QUAN TRỌNG: move hero suggest ra body để escape stacking context
-    // của .hero { isolation: isolate } và .hero-search { animation: rise }
+    // ⚡ FIX: move hero suggest ra body
+    // Escape stacking context của .hero { isolation: isolate }
+    // và .hero-search { animation: rise } đang tạo stacking context tạm thời
     if (isHero && box.parentElement !== document.body) {
       document.body.appendChild(box);
       box.style.position = "fixed";
       box.style.zIndex = "60";
-      console.log("[suggest] hero box → moved to body");
     }
 
     let activeIdx = -1;
-
     const items = () => [...box.querySelectorAll(".suggest-item")];
-
     const close = () => { box.hidden = true; box.innerHTML = ""; activeIdx = -1; };
 
     const reposition = () => {
@@ -154,6 +157,7 @@
     };
 
     const render = () => {
+      if (suppressSuggest) return;
       const raw = input.value.trim();
       const q = norm(raw);
       if (!q) return close();
@@ -190,9 +194,12 @@
       const p = products.find(x => x.id === id);
       if (!p) return;
       close();
+      // Sync filter nếu pick từ hero (không hiển thị suggest bên filter)
       if (input !== searchInput && searchInput) {
+        suppressSuggest = true;
         searchInput.value = p.name;
         searchInput.dispatchEvent(new Event("input"));
+        setTimeout(() => { suppressSuggest = false; }, 250);
       }
       openModal(p);
     };
@@ -235,9 +242,11 @@
       addEventListener("scroll", () => { if (!box.hidden) reposition(); }, { passive: true });
       addEventListener("resize", () => { if (!box.hidden) reposition(); });
     }
+
+    console.log("[suggest] attached →", input.id || "(no id)", "| hero:", isHero);
   }
 
-  /* ================= SHARE + LIGHTBOX IN MODAL ================= */
+  /* ================= SHARE + LIGHTBOX ================= */
   function injectShareRow() {
     if (!modalBody || modalBody.querySelector(".share-row")) return;
     const price = modalBody.querySelector(".modal-price");
@@ -268,7 +277,6 @@
       new MutationObserver(injectWishButtons).observe($("#products"), { childList: true, subtree: true });
     }
 
-    // Track modal → recently viewed + inject share
     const modalEl = $("#modal");
     if (modalEl) {
       new MutationObserver(() => {
@@ -279,7 +287,6 @@
       }).observe(modalEl, { attributes: true, attributeFilter: ["class"] });
     }
 
-    // Share click
     modalBody?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-share]");
       if (!btn) return;
@@ -299,7 +306,6 @@
       }
     });
 
-    // Lightbox
     modalBody?.addEventListener("click", (e) => {
       const img = e.target.closest(".gallery-main img");
       if (img) openLightbox(img.src);
@@ -308,7 +314,6 @@
       if (e.key === "Escape") $(".lightbox")?.remove();
     });
 
-    // Recently viewed click
     $("#recentlyViewed")?.addEventListener("click", (e) => {
       const item = e.target.closest(".recent-item");
       if (!item) return;
@@ -316,11 +321,11 @@
       if (p) openModal(p);
     });
 
-    // ===== SEARCH SUGGEST: gắn cho cả 2 ô =====
+    // Gắn suggest cho cả 2 ô
     attachSuggest(searchInput, $("#searchSuggest"), false);
     attachSuggest($("#heroSearch"), $("#heroSuggest"), true);
 
-    // Keyboard: "/" → focus search
+    // Keyboard shortcut "/" → focus search
     document.addEventListener("keydown", (e) => {
       if (e.key !== "/") return;
       const tag = document.activeElement?.tagName;
