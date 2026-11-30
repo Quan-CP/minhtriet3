@@ -222,3 +222,49 @@ h1, h2, h3, .product-price, .modal-price, .show-price { font-family: var(--displ
 }
 
 [data-theme="dark"] .suggest-item mark { background: rgba(200, 255, 61, 0.35); color: #e9f2ed; }
+/* =========================================================
+   VISIT BAND (Facebook + Google Maps)
+   ========================================================= */
+.visit-band { background: var(--brand-50); padding: 72px 0; margin-top: 72px; }
+[data-theme="dark"] .visit-band { background: #0b1a13; }
+.visit-head { text-align: center; max-width: 620px; margin: 0 auto 40px; }
+.visit-head h2 { font-family: var(--display); font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--ink); }
+.visit-head p { font-size: 16px; color: var(--muted); }
+
+.visit-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: stretch; }
+
+/* --- Facebook card --- */
+.fb-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: border-color 0.2s, box-shadow 0.2s; }
+.fb-card:hover { border-color: #1877f2; box-shadow: 0 14px 34px rgba(24, 119, 242, 0.12); }
+.fb-card-head { display: flex; align-items: center; gap: 14px; }
+.fb-logo { flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #1877f2, #0a5ac7); color: #fff; display: grid; place-items: center; }
+.fb-logo svg { width: 30px; height: 30px; }
+.fb-card-title strong { display: block; font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.fb-card-title span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.fb-card-intro { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+.fb-features { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--ink); }
+.fb-features li { display: flex; align-items: center; gap: 8px; }
+.btn-fb { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; background: #1877f2; color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; transition: background 0.15s, transform 0.15s; }
+.btn-fb:hover { background: #0a5ac7; transform: translateY(-1px); }
+.btn-fb svg { width: 20px; height: 20px; }
+
+/* --- Map embed --- */
+.map-embed { position: relative; border-radius: 20px; overflow: hidden; background: #dfe7e1; box-shadow: 0 14px 34px rgba(3, 58, 39, 0.12); min-height: 380px; }
+.map-embed iframe { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 11; border: 0; min-height: 380px; filter: saturate(0.95); }
+.map-overlay { position: absolute; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px); border-radius: 14px; padding: 12px 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); }
+[data-theme="dark"] .map-overlay { background: rgba(16, 32, 26, 0.97); border: 1px solid var(--line); }
+.map-address { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.map-address .icon { width: 22px; height: 22px; color: var(--brand-700); flex-shrink: 0; }
+[data-theme="dark"] .map-address .icon { color: var(--gold); }
+.map-address strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-address span { display: block; font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.map-directions { flex-shrink: 0; padding: 8px 16px; border-radius: 999px; background: var(--brand-900); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; transition: background 0.15s; }
+.map-directions:hover { background: var(--brand-700); }
+
+/* --- Footer social --- */
+.footer-social { display: flex; gap: 10px; margin-top: 18px; }
+.footer-social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.1); color: #fff; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+.footer-social a:hover { background: var(--gold); color: var(--brand-900); transform: translateY(-2px); }
+.footer-social svg { width: 18px; height: 18px; }
+.footer-social a:nth-child(1):hover { background: #1877f2; color: #fff; }
+.footer-social a:nth-child(2):hover { background: var(--zalo); color: #fff; }
