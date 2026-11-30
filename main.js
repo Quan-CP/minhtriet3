@@ -604,7 +604,7 @@ let resizeTimer;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
-    if (window.innerWidth > 640 && nav.classList.contains("open")) closeNav();
+    if (window.innerWidth > 900 && nav.classList.contains("open")) closeNav();
   }, 100);
 });
 
