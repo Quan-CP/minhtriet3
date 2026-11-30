@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Điện máy cũ Minh Triết</title>
+  <meta name="description" content="Điện thoại, laptop, máy ảnh, màn hình, phụ kiện cũ chính hãng. Bảo hành 3 tháng, test 7 ngày 1 đổi 1, giao toàn quốc." />
+  <meta name="theme-color" content="#033a27" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Điện máy cũ Minh Triết — giá tốt, bảo hành hậu mãi" />
+  <meta property="og:description" content="Test 7 ngày 1 đổi 1. Giao toàn quốc." />
+  <meta property="og:locale" content="vi_VN" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://picsum.photos" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Điện máy cũ Minh Triết","telephone":"0398069447","email":"quancp19@gmail.com","address":{"@type":"PostalAddress","addressRegion":"Hà Nội","addressCountry":"VN"}}</script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="icon" type="image/png" href="./favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="./favicon/favicon.svg" />
+  <link rel="shortcut icon" href="./favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="./favicon/site.webmanifest" />
+</head>
+<body>
+  <a class="skip-link" href="#products">Bỏ qua đến sản phẩm</a>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo"><img src="./img/4cba063c-e6c8-4d0b-807d-60fcf1389172.jpg" alt="Điện máy cũ Minh Triết" height="42" decoding="async"></a>
+
+      <nav class="nav" id="nav">
+        <a href="#products">Sản phẩm</a>
+        <a href="#policy">Chính sách</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:0398069447" class="hotline">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0398069447
+        </a>
+        <button class="wishlist-btn" id="wishlistBtn" aria-label="Sản phẩm yêu thích">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge-count" id="wishCount"></span>
+        </button>
+        <button class="hamburger" id="hamburger"
+                aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1>Điện máy cũ giá tốt</h1>
+      <p>Uy tín là trên hết. Bảo hành hậu mãi, test 7 ngày 1 đổi 1.</p>
+      <div class="hero-search" role="search">
+        <input type="search" id="heroSearch" placeholder="Tìm iPhone, Sony A7, MacBook..." aria-label="Tìm sản phẩm" autocomplete="off" enterkeyhint="search" />
+        <button type="button" id="heroSearchBtn">Tìm máy</button>
+        <div class="search-suggest hero-suggest" id="heroSuggest" hidden></div>
+      </div>
+      <div class="hero-quick" id="heroQuick" aria-label="Danh mục phổ biến">
+        <button type="button" data-cat="phone">Điện thoại</button>
+        <button type="button" data-cat="laptop">Laptop</button>
+        <button type="button" data-cat="monitor">Màn hình</button>
+        <button type="button" data-cat="headphone">Tai nghe</button>
+        <button type="button" data-cat="keyboard">Bàn phím</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST STRIP ===== -->
+  <section class="trust container" aria-label="Cam kết của cửa hàng">
+    <ul class="trust-list">
+      <li><span class="trust-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></span><div><strong>Máy đẹp 97–99%</strong><span class="sub">Tình trạng ghi rõ từng máy</span></div></li>
+      <li><span class="trust-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Bảo hành 3 tháng</strong><span class="sub">Áp dụng cho mỗi máy</span></div></li>
+      <li><span class="trust-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><div><strong>7 ngày 1 đổi 1</strong><span class="sub">Nếu có lỗi kỹ thuật</span></div></li>
+      <li><span class="trust-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span><div><strong>Giao toàn quốc</strong><span class="sub">Có bảo hiểm hàng hóa</span></div></li>
+    </ul>
+  </section>
+
+  <!-- ===== BANNER SLIDER ===== -->
+  <section class="banner container">
+    <div class="banner-slider" id="bannerSlider">
+      <div class="banner-track" id="bannerTrack"></div>
+      <button class="banner-arrow prev" id="bannerPrev" aria-label="Ảnh trước">‹</button>
+      <button class="banner-arrow next" id="bannerNext" aria-label="Ảnh sau">›</button>
+      <div class="banner-dots" id="bannerDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== FILTER BAR ===== -->
+  <section class="filters container">
+    <div class="chips" id="chips" role="group" aria-label="Danh mục sản phẩm"></div>
+    <div class="filter-row">
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Tìm theo tên, hãng..." aria-label="Tìm sản phẩm" autocomplete="off" enterkeyhint="search" />
+        <div class="search-suggest" id="searchSuggest" hidden></div>
+      </div>
+      <select id="brandFilter" class="list-only" aria-label="Lọc theo hãng">
+        <option value="all">Tất cả hãng</option>
+      </select>
+      <select id="sortFilter" class="list-only" aria-label="Sắp xếp">
+        <option value="default">Sắp xếp mặc định</option>
+        <option value="price-asc">Giá thấp → cao</option>
+        <option value="price-desc">Giá cao → thấp</option>
+        <option value="condition-desc">Tình trạng tốt nhất</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ===== RECENTLY VIEWED ===== -->
+  <section class="recently-viewed container" id="recentlyViewed" hidden></section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section id="products" class="container">
+    <!-- Home: category sections -->
+    <div id="homeView"></div>
+
+    <!-- List: full grid filtered -->
+    <div id="listView" class="hidden">
+      <div class="list-toolbar">
+        <button class="btn-back" id="backBtn">Quay lại</button>
+        <h2 id="listTitle">Tất cả sản phẩm</h2>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="product-grid" id="listGrid"></div>
+      <div class="load-more-wrap hidden" id="loadMoreWrap">
+        <button class="btn-load-more" id="loadMoreBtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POLICY ===== -->
+  <section id="policy" class="policy-band">
+    <div class="container policy">
+    <h2>Chính sách cửa hàng</h2>
+    <div class="policy-grid">
+      <div class="policy-card">
+        <div class="policy-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Bảo hành</h3><p>3 tháng cho mỗi máy. Không bao gồm nguồn và màn hình.</p>
+      </div>
+      <div class="policy-card">
+        <div class="policy-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div>
+        <h3>Đổi trả</h3><p>Test 7 ngày, 1 đổi 1 nếu có lỗi kỹ thuật từ nhà sản xuất.</p>
+      </div>
+      <div class="policy-card">
+        <div class="policy-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3>Thanh toán</h3><p>Đặt cọc tối thiểu 10% với máy Order. Khách ở xa thanh toán full trước khi giao.</p>
+      </div>
+      <div class="policy-card">
+        <div class="policy-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></div>
+        <h3>Vận chuyển</h3><p>Giao toàn quốc, đóng gói cẩn thận, có bảo hiểm hàng hóa.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BAND ===== -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Cần tư vấn chọn máy?</h2>
+        <p>Nhắn Zalo hoặc gọi hotline để được gợi ý thiết bị phù hợp ngân sách.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-cta dark" href="https://zalo.me/0398069447" target="_blank" rel="noopener">Chat Zalo</a>
+        <a class="btn-cta ghost" href="tel:0398069447">Gọi 0398069447</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <h3>Điện máy cũ Minh Triết</h3>
+        <p>Chuyên điện thoại & thiết bị điện tử cao cấp đã qua sử dụng.</p>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <ul>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:0398069447">0398069447</a></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:quancp19@gmail.com">quancp19@gmail.com</a></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>TP. Hà Nội</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Cửa hàng</h4>
+        <ul>
+          <li><a href="#products">Sản phẩm</a></li>
+          <li><a href="#policy">Chính sách</a></li>
+          <li><a href="https://zalo.me/0398069447" target="_blank" rel="noopener">Chat Zalo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container">
+      <p class="copyright">© 2026 Điện máy cũ Minh Triết.</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <a class="zalo-fab" href="https://zalo.me/0398069447" target="_blank" rel="noopener" aria-label="Chat Zalo với cửa hàng">Zalo</a>
+
+  <!-- ===== TOAST STACK ===== -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="main.js" defer></script>
+  <script src="fx.js" defer></script>
+  <script src="features.js" defer></script>
+</body>
+</html>
