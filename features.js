@@ -277,15 +277,54 @@
       new MutationObserver(injectWishButtons).observe($("#products"), { childList: true, subtree: true });
     }
 
+        /* ================= DEEP LINK + MODAL ↔ HASH SYNC ================= */
+    function openFromHash() {
+      const m = (location.hash || "").match(/^#product-(\d+)$/);
+      if (!m) return false;
+      const id = Number(m[1]);
+      const p = products.find(x => x.id === id);
+      if (!p) {
+        toast("Sản phẩm không tồn tại hoặc đã ngừng bán", "error");
+        history.replaceState(null, "", location.pathname + location.search);
+        return false;
+      }
+      openModal(p);
+      return true;
+    }
+
     const modalEl = $("#modal");
     if (modalEl) {
       new MutationObserver(() => {
-        if (!modalEl.classList.contains("open")) return;
-        const buyBtn = modalBody.querySelector("[data-action='modal-buy']");
-        if (buyBtn) addRecent(Number(buyBtn.dataset.id));
-        injectShareRow();
+        const isOpen = modalEl.classList.contains("open");
+        if (isOpen) {
+          const buyBtn = modalBody.querySelector("[data-action='modal-buy']");
+          if (buyBtn) {
+            addRecent(Number(buyBtn.dataset.id));
+
+            // ⚡ Cập nhật hash để URL chia sẻ được (deep-link)
+            const newHash = `#product-${buyBtn.dataset.id}`;
+            if (location.hash !== newHash) {
+              history.replaceState(null, "", newHash);
+            }
+          }
+          injectShareRow();
+        } else {
+          // Modal vừa đóng → xoá hash để URL sạch
+          if (/^#product-\d+$/.test(location.hash || "")) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        }
       }).observe(modalEl, { attributes: true, attributeFilter: ["class"] });
     }
+
+    // Hỗ trợ: dán link trực tiếp, bấm back/forward, click link ngoài
+    addEventListener("hashchange", () => {
+      if (/^#product-\d+$/.test(location.hash)) {
+        if (!modal.classList.contains("open")) openFromHash();
+      } else if (modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
 
     modalBody?.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-share]");
@@ -293,7 +332,7 @@
       const buyBtn = modalBody.querySelector("[data-action='modal-buy']");
       const p = buyBtn && products.find(x => x.id === Number(buyBtn.dataset.id));
       if (!p) return;
-      const url = `${location.origin}${location.pathname}#product-${p.id}`;
+      const url = `${location.origin}${location.pathname}${location.search}#product-${p.id}`;
       if (btn.dataset.share === "copy") {
         navigator.clipboard?.writeText(url).then(
           () => toast("Đã copy liên kết", "success"),
@@ -370,6 +409,7 @@
     });
 
     renderRecent();
+    openFromHash();   // ⚡ Xử lý deep-link #product-{id} khi trang vừa load
   }
 
   if (document.readyState === "loading") {
