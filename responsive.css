@@ -1,7 +1,4 @@
-/* =========================================================
-   responsive.css — nạp SAU theme.css
-   Overhaul responsive 320px → 4K
-   ========================================================= */
+
 
 /* ========== 0. GLOBAL: chống tràn ngang ========== */
 html, body { overflow-x: hidden; max-width: 100%; }
@@ -402,4 +399,29 @@ img, video, svg { max-width: 100%; height: auto; }
     right: max(12px, env(safe-area-inset-right));
     bottom: max(12px, env(safe-area-inset-bottom));
   }
+}
+/* ===== VISIT BAND responsive ===== */
+@media (max-width: 900px) {
+  .visit-band { padding: 56px 0; margin-top: 48px; }
+  .visit-grid { grid-template-columns: 1fr; gap: 16px; }
+  .visit-head { margin-bottom: 28px; }
+  .visit-head h2 { font-size: 26px; }
+  .visit-head p { font-size: 15px; }
+  .map-embed, .map-embed iframe { min-height: 320px; }
+  .fb-card { padding: 22px; }
+}
+@media (max-width: 480px) {
+  .visit-band { padding: 40px 0; }
+  .visit-head h2 { font-size: 22px; }
+  .fb-card { padding: 18px; }
+  .fb-logo { width: 46px; height: 46px; border-radius: 12px; }
+  .fb-logo svg { width: 26px; height: 26px; }
+  .fb-card-title strong { font-size: 15px; }
+  .fb-features { font-size: 13px; }
+  .btn-fb { height: 44px; font-size: 14px; }
+  .map-embed, .map-embed iframe { min-height: 260px; }
+  .map-overlay { left: 10px; right: 10px; bottom: 10px; padding: 10px 12px; flex-wrap: wrap; }
+  .map-directions { width: 100%; text-align: center; }
+  .footer-social a { width: 36px; height: 36px; }
+  .footer-social svg { width: 16px; height: 16px; }
 }
