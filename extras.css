@@ -1,0 +1,272 @@
+/* =========================================================
+   extras.css — mobile contact bar + FAQ
+   Nạp SAU products-v2.css
+   ========================================================= */
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE CONTACT BAR
+   ═══════════════════════════════════════════════════════ */
+.mobile-contact-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -8px 24px rgba(3, 58, 39, 0.12);
+}
+[data-theme="dark"] .mobile-contact-bar {
+  background: #131f19;
+  border-top-color: #22332a;
+}
+
+.mcb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  height: 52px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.15s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.mcb-btn:active {
+  transform: scale(0.94);
+  background: var(--brand-50);
+}
+.mcb-btn svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Variant màu */
+.mcb-btn--call {
+  color: var(--brand-700);
+  background: var(--brand-50);
+}
+[data-theme="dark"] .mcb-btn--call {
+  background: rgba(20, 160, 107, 0.15);
+  color: var(--gold);
+}
+
+.mcb-btn--zalo {
+  color: var(--zalo);
+  background: rgba(0, 104, 255, 0.08);
+}
+[data-theme="dark"] .mcb-btn--zalo {
+  background: rgba(0, 104, 255, 0.18);
+}
+
+.mcb-btn--mess {
+  color: #a334fa;
+  background: rgba(163, 52, 250, 0.08);
+}
+[data-theme="dark"] .mcb-btn--mess {
+  background: rgba(163, 52, 250, 0.18);
+}
+
+.mcb-btn--map {
+  color: #ea4335;
+  background: rgba(234, 67, 53, 0.08);
+}
+[data-theme="dark"] .mcb-btn--map {
+  background: rgba(234, 67, 53, 0.18);
+}
+
+/* Chỉ hiện trên mobile ≤768px */
+@media (max-width: 768px) {
+  .mobile-contact-bar { display: flex; gap: 4px; }
+
+  /* Body padding để không bị che */
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Ẩn Zalo FAB — bar đã có nút Zalo */
+  .zalo-fab { display: none !important; }
+
+  /* Dời to-top và toast lên trên bar */
+  .to-top {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .toast-stack {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-width: none !important;
+  }
+
+  /* Compare bar cũng dời lên */
+  .compare-bar {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   FAQ SECTION
+   ═══════════════════════════════════════════════════════ */
+.faq-section {
+  padding: 72px 0;
+  background: var(--bg);
+}
+[data-theme="dark"] .faq-section { background: var(--bg); }
+
+.faq-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+.faq-head h2 {
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.faq-head p {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.faq-item[open] {
+  border-color: var(--brand-700);
+  box-shadow: 0 6px 20px rgba(3, 58, 39, 0.08);
+}
+[data-theme="dark"] .faq-item[open] {
+  border-color: var(--gold);
+  box-shadow: 0 6px 20px rgba(240, 200, 120, 0.08);
+}
+
+.faq-item summary {
+  padding: 18px 56px 18px 22px;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1.4;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::marker { content: ""; }
+.faq-item summary:hover { background: var(--brand-50); }
+.faq-item[open] summary {
+  background: var(--brand-50);
+  color: var(--brand-700);
+}
+[data-theme="dark"] .faq-item[open] summary {
+  background: var(--brand-50);
+  color: var(--gold);
+}
+
+/* Chevron icon */
+.faq-item summary::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq-item[open] summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+.faq-answer {
+  padding: 2px 22px 20px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+  animation: faqIn 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.faq-answer a {
+  color: var(--brand-700);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+.faq-answer a:hover { color: var(--brand-900); }
+[data-theme="dark"] .faq-answer a { color: var(--gold); }
+
+@keyframes faqIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* FAQ CTA cuối */
+.faq-more {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.faq-more a {
+  color: var(--brand-700);
+  font-weight: 700;
+  text-decoration: none;
+}
+.faq-more a:hover { color: var(--brand-900); text-decoration: underline; }
+[data-theme="dark"] .faq-more a { color: var(--gold); }
+
+/* Responsive FAQ */
+@media (max-width: 640px) {
+  .faq-section { padding: 48px 0; }
+  .faq-head { margin-bottom: 28px; }
+  .faq-head h2 { font-size: 24px; }
+  .faq-head p { font-size: 14px; }
+  .faq-list { gap: 8px; }
+  .faq-item summary {
+    padding: 15px 48px 15px 18px;
+    font-size: 14.5px;
+  }
+  .faq-item summary::after {
+    right: 18px;
+    width: 9px;
+    height: 9px;
+  }
+  .faq-answer {
+    padding: 2px 18px 16px;
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .faq-more { font-size: 13.5px; margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer { animation: none; }
+  .faq-item summary::after { transition: none; }
+}
