@@ -17,8 +17,8 @@
     90deg,
     #ffffff 0%,
     #ffffff 25%,
-    #c8ff3d 45%,
-    #38e1a0 55%,
+    #e8c77a 45%,
+    #f6e3b4 55%,
     #ffffff 75%,
     #ffffff 100%
   );
@@ -119,7 +119,7 @@ img.img-loaded {
 @keyframes rippleAnim {
   to { transform: scale(3); opacity: 0; }
 }
-[data-theme="dark"] .ripple { background: rgba(200, 255, 61, 0.4); }
+[data-theme="dark"] .ripple { background: rgba(232, 199, 122, 0.4); }
 
 /* ========== 7. CONFETTI ========== */
 .confetti-piece {
