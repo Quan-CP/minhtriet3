@@ -163,7 +163,7 @@
 }
 [data-theme="dark"] .faq-item[open] {
   border-color: var(--gold);
-  box-shadow: 0 6px 20px rgba(240, 200, 120, 0.08);
+  box-shadow: 0 6px 20px rgba(232, 199, 122, 0.08);
 }
 
 .faq-item summary {
