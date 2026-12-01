@@ -1,9 +1,4 @@
-/* =========================================================
-   pro.css — tính năng thương mại điện tử chuyên nghiệp
-   Nạp SAU motion.css
-   ========================================================= */
 
-/* ========== ANNOUNCEMENT BAR ========== */
 .announce {
   background: linear-gradient(90deg, #0a5c3e 0%, #033a27 100%);
   color: #fff;
@@ -396,4 +391,77 @@
 @media (max-width: 380px) {
   .compare-thumb, .compare-thumb-empty { width: 34px; height: 34px; }
   .compare-go { padding: 7px 10px; font-size: 11px; }
+}
+/* ========== CLEAR FILTERS BUTTON ========== */
+.clear-filters {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+  animation: clearIn 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes clearIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Chỉ hiện ở list view + có filter active (không có [hidden]) */
+body.view-list .clear-filters:not([hidden]) {
+  display: inline-flex;
+}
+
+.clear-filters:hover {
+  background: #fff5f5;
+  border-color: #e5484d;
+  color: #e5484d;
+}
+.clear-filters:active { transform: scale(0.97); }
+.clear-filters .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+.clear-filters .filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.clear-filters:hover .filter-count { background: #e5484d; }
+.clear-filters .filter-count:empty { display: none; }
+
+/* Dark mode */
+[data-theme="dark"] .clear-filters:hover {
+  background: rgba(229, 72, 77, 0.15);
+  border-color: #e5484d;
+  color: #ff6b70;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .clear-filters {
+    height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }
