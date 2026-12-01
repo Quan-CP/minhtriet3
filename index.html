@@ -54,6 +54,8 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="theme.css" />
   <link rel="stylesheet" href="responsive.css" />
+  <link rel="stylesheet" href="motion.css" />  
+  <link rel="stylesheet" href="pro.css" />  
   <link rel="icon" type="image/png" href="./favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="./favicon/favicon.svg" />
   <link rel="shortcut icon" href="./favicon/favicon.ico" />
@@ -61,6 +63,16 @@
   <link rel="manifest" href="./favicon/site.webmanifest" />
 </head>
 <body>
+  <body>
+  <div class="announce" id="announce" role="region" aria-label="Thông báo khuyến mãi">
+    <div class="container announce-inner">
+      <span class="announce-text">
+        🎉 <strong>Miễn phí ship toàn quốc</strong> cho đơn từ 2 triệu — Bảo hành 3 tháng, test 7 ngày 1 đổi 1
+      </span>
+      <button class="announce-close" id="announceClose" aria-label="Đóng thông báo">✕</button>
+    </div>
+  </div>
+
   <a class="skip-link" href="#products">Bỏ qua đến sản phẩm</a>
 
   <!-- ===== HEADER ===== -->
@@ -144,6 +156,22 @@
       <select id="brandFilter" class="list-only" aria-label="Lọc theo hãng">
         <option value="all">Tất cả hãng</option>
       </select>
+              <select id="brandFilter" class="list-only" aria-label="Lọc theo hãng">
+          <option value="all">Tất cả hãng</option>
+        </select>
+        <select id="priceFilter" class="list-only" aria-label="Lọc theo giá">
+          <option value="all">Tất cả giá</option>
+          <option value="0-5000000">Dưới 5 triệu</option>
+          <option value="5000000-15000000">5 – 15 triệu</option>
+          <option value="15000000-30000000">15 – 30 triệu</option>
+          <option value="30000000-">Trên 30 triệu</option>
+        </select>
+        <select id="conditionFilter" class="list-only" aria-label="Lọc theo tình trạng">
+          <option value="all">Tất cả tình trạng</option>
+          <option value="99">99% trở lên</option>
+          <option value="98">98% trở lên</option>
+          <option value="97">97% trở lên</option>
+        </select>
       <select id="sortFilter" class="list-only" aria-label="Sắp xếp">
         <option value="default">Sắp xếp mặc định</option>
         <option value="price-asc">Giá thấp → cao</option>
@@ -241,6 +269,7 @@
             <li>✓ Tư vấn chọn máy miễn phí qua Messenger</li>
           </ul>
 
+          <!-- ⚠️ ĐỔI URL FACEBOOK BÊN DƯỚI THÀNH FANPAGE CỦA BẠN -->
           <a class="btn-fb" href="https://www.facebook.com/documinhtriet" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.51 1.5-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
             Theo dõi Fanpage
@@ -249,6 +278,7 @@
 
         <!-- MAP EMBED -->
         <div class="map-embed">
+          <!-- ⚠️ ĐỔI "Hà Nội" THÀNH ĐỊA CHỈ CỬA HÀNG THẬT (URL-encode) -->
           <iframe
             src="https://maps.google.com/maps?q=148%20H%C3%A0m%20Nghi%2C%20Thanh%20Kh%C3%AA%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng%20550000%2C%20Vi%E1%BB%87t%20Nam&t=&z=16&ie=UTF8&iwloc=&output=embed"
             loading="lazy"
@@ -275,6 +305,18 @@
   </section>
 
   <footer id="contact" class="footer">
+    <div class="newsletter-band">
+      <div class="container newsletter-inner">
+        <div>
+          <h3>Nhận deal hot qua email</h3>
+          <p>Đăng ký để nhận thông báo máy mới và mã giảm giá độc quyền.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Email của bạn" aria-label="Email đăng ký" autocomplete="email" required>
+          <button type="submit">Đăng ký</button>
+        </form>
+      </div>
+    </div>
     <div class="container footer-inner">
             <div class="footer-brand">
         <h3>Điện máy cũ Minh Triết</h3>
@@ -334,5 +376,7 @@
   <script src="main.js" defer></script>
   <script src="fx.js" defer></script>
   <script src="features.js" defer></script>
+  <script src="motion.js" defer></script> 
+  <script src="pro.js" defer></script> 
 </body>
 </html>
