@@ -77,6 +77,8 @@
     isExpanded = false;
     searchInput.value = "";
     brandFilter.value = "all";
+    const pf = document.getElementById("priceFilter"); if (pf) pf.value = "all";
+    const cf = document.getElementById("conditionFilter"); if (cf) cf.value = "all";
     sortFilter.value = "default";
     setView("list");
     const items = products.filter(p => wish.includes(p.id));
