@@ -1,7 +1,4 @@
-/* =========================================================
-   pro.js — tính năng thương mại điện tử chuyên nghiệp
-   Nạp SAU motion.js
-   ========================================================= */
+
 (() => {
   "use strict";
   const $  = (s, el = document) => el.querySelector(s);
@@ -308,7 +305,71 @@
       }
     });
   }
+  /* ════════════════════════════════════════════════════════
+     7. CLEAR FILTERS — xóa toàn bộ bộ lọc về mặc định
+     ════════════════════════════════════════════════════════ */
+  function initClearFilters() {
+    const btn = $("#clearFilters");
+    if (!btn) return;
+    const countEl = $("#filterCount");
+    const s  = $("#search");
+    const b  = $("#brandFilter");
+    const p  = $("#priceFilter");
+    const c  = $("#conditionFilter");
+    const so = $("#sortFilter");
 
+    function countActive() {
+      let n = 0;
+      if (s  && s.value.trim())                n++;
+      if (b  && b.value !== "all")             n++;
+      if (p  && p.value !== "all")             n++;
+      if (c  && c.value !== "all")             n++;
+      if (so && so.value !== "default")        n++;
+      return n;
+    }
+
+    function update() {
+      const n = countActive();
+      btn.hidden = n === 0;
+      if (countEl) countEl.textContent = n > 0 ? String(n) : "";
+    }
+
+    // Click → reset toàn bộ
+    btn.addEventListener("click", () => {
+      if (s)  s.value  = "";
+      if (b)  b.value  = "all";
+      if (p)  p.value  = "all";
+      if (c)  c.value  = "all";
+      if (so) so.value = "default";
+
+      if (typeof applyFilters === "function") applyFilters();
+      update();
+      window.toast?.("Đã xóa bộ lọc", "info");
+    });
+
+    // Update tức thì khi user thao tác filter
+    [s, b, p, c, so].forEach(el => {
+      if (!el) return;
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+
+    // Catch external resets: enterCategory, showWishlistView, chip, home...
+    const grid = $("#listGrid");
+    if (grid) {
+      new MutationObserver(() => requestAnimationFrame(update))
+        .observe(grid, { childList: true });
+    }
+
+    // Catch khi view toggle (home ↔ list) ẩn/hiện
+    new MutationObserver(update).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+
+    update();
+    console.log("[pro] clear filters ready");
+  }
   /* ════════════════════════════════════════════════════════
      INIT
      ════════════════════════════════════════════════════════ */
@@ -316,6 +377,7 @@
     initAnnounce();
     initNewsletter();
     initExtraFilters();
+    initClearFilters(); 
     injectCompareButtons();
     updateCompareUI();
     injectModalExtras();
