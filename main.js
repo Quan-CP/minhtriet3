@@ -29,64 +29,6 @@ const ICON_PATHS = {
 };
 const iconSvg = k => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[k] || ""}</svg>`;
 
-// ===== DỮ LIỆU SẢN PHẨM =====
-const products = [
-  // ĐIỆN THOẠI
-  { id: 1, category: "phone", name: "Vivo X90 Pro Plus", brand: "Vivo", price: 15990000, condition: 99, warranty: "3 tháng", international: false, note: "Full box, nguyên zin",
-    images: ["https://picsum.photos/seed/vivo-x90-1/600/600","https://picsum.photos/seed/vivo-x90-2/600/600","https://picsum.photos/seed/vivo-x90-3/600/600","https://picsum.photos/seed/vivo-x90-4/600/600"] },
-  { id: 2, category: "phone", name: "Huawei P60 Pro", brand: "Huawei", price: 13490000, condition: 98, serial: "356789101234562", warranty: "3 tháng", international: true, note: "Bản quốc tế, thiếu Google",
-    images: ["https://picsum.photos/seed/huawei-p60-1/600/600","https://picsum.photos/seed/huawei-p60-2/600/600","https://picsum.photos/seed/huawei-p60-3/600/600","https://picsum.photos/seed/huawei-p60-4/600/600"] },
-  { id: 3, category: "phone", name: "Xiaomi 13 Ultra", brand: "Xiaomi", price: 17290000, condition: 99, serial: "356789101234563", warranty: "3 tháng", international: false, note: "Full box, cáp zin",
-    images: ["https://picsum.photos/seed/xiaomi-13u-1/600/600","https://picsum.photos/seed/xiaomi-13u-2/600/600","https://picsum.photos/seed/xiaomi-13u-3/600/600","https://picsum.photos/seed/xiaomi-13u-4/600/600"] },
-  { id: 4, category: "phone", name: "Honor Magic5 Pro", brand: "Honor", price: 11990000, condition: 97, serial: "356789101234564", warranty: "3 tháng", international: false, note: "Màn hình xước nhẹ",
-    images: ["https://picsum.photos/seed/honor-m5p-1/600/600","https://picsum.photos/seed/honor-m5p-2/600/600","https://picsum.photos/seed/honor-m5p-3/600/600","https://picsum.photos/seed/honor-m5p-4/600/600"] },
-  { id: 5, category: "phone", name: "Oppo Find X6 Pro", brand: "Oppo", price: 14890000, condition: 99, serial: "356789101234565", warranty: "3 tháng", international: false, note: "Full box",
-    images: ["https://picsum.photos/seed/oppo-x6p-1/600/600","https://picsum.photos/seed/oppo-x6p-2/600/600","https://picsum.photos/seed/oppo-x6p-3/600/600","https://picsum.photos/seed/oppo-x6p-4/600/600"] },
-  { id: 6, category: "phone", name: "Vivo X100 Pro", brand: "Vivo", price: 18990000, condition: 99, serial: "356789101234566", warranty: "3 tháng", international: false, note: "Full box, mới 99%",
-    images: ["https://picsum.photos/seed/vivo-x100p-1/600/600","https://picsum.photos/seed/vivo-x100p-2/600/600","https://picsum.photos/seed/vivo-x100p-3/600/600","https://picsum.photos/seed/vivo-x100p-4/600/600"] },
-  { id: 7, category: "phone", name: "Xiaomi 14 Pro", brand: "Xiaomi", price: 16490000, condition: 98, serial: "356789101234567", warranty: "3 tháng", international: true, note: "Bản nội địa Trung",
-    images: ["https://picsum.photos/seed/xiaomi-14p-1/600/600","https://picsum.photos/seed/xiaomi-14p-2/600/600","https://picsum.photos/seed/xiaomi-14p-3/600/600","https://picsum.photos/seed/xiaomi-14p-4/600/600"] },
-  { id: 8, category: "phone", name: "Huawei Mate 60 Pro", brand: "Huawei", price: 19990000, condition: 99, serial: "356789101234568", warranty: "3 tháng", international: false, note: "Full box, cực hiếm",
-    images: ["https://picsum.photos/seed/huawei-m60p-1/600/600","https://picsum.photos/seed/huawei-m60p-2/600/600","https://picsum.photos/seed/huawei-m60p-3/600/600","https://picsum.photos/seed/huawei-m60p-4/600/600"] },
-  { id: 9, category: "phone", name: "Huawei Mate 90 Pro", brand: "Huawei", price: 19990000, condition: 99, serial: "356789101234569", warranty: "3 tháng", international: false, note: "Full box, cực hiếm",
-    images: ["https://picsum.photos/seed/huawei-m90p-1/600/600","https://picsum.photos/seed/huawei-m90p-2/600/600","https://picsum.photos/seed/huawei-m90p-3/600/600","https://picsum.photos/seed/huawei-m90p-4/600/600"] },
-
-  // LAPTOP
-  { id: 10, category: "laptop", name: "MacBook Pro 14 M3", brand: "Apple", price: 42990000, condition: 99, serial: "FVFHN2XQ05", warranty: "6 tháng", international: false, note: "Like new, pin 98%, full box",
-    images: ["https://picsum.photos/seed/mbp14-1/600/600","https://picsum.photos/seed/mbp14-2/600/600","https://picsum.photos/seed/mbp14-3/600/600"] },
-  { id: 11, category: "laptop", name: "Dell XPS 13 Plus 9320", brand: "Dell", price: 27990000, condition: 97, serial: "DXPS9320VN01", warranty: "3 tháng", international: false, note: "i7-1260P / 16GB / 512GB",
-    images: ["https://picsum.photos/seed/dell-xps-1/600/600","https://picsum.photos/seed/dell-xps-2/600/600"] },
-
-  // MÁY ẢNH
-  { id: 12, category: "camera", name: "Sony Alpha A7 III", brand: "Sony", price: 32990000, condition: 98, serial: "A7M3-4985721", warranty: "3 tháng", international: false, note: "Body + kit 28-70, shutter ~12k",
-    images: ["https://picsum.photos/seed/sony-a7iii-1/600/600","https://picsum.photos/seed/sony-a7iii-2/600/600","https://picsum.photos/seed/sony-a7iii-3/600/600"] },
-  { id: 13, category: "camera", name: "Canon EOS R6 Mark II", brand: "Canon", price: 48590000, condition: 99, serial: "EOSR6M2-0021834", warranty: "6 tháng", international: true, note: "Body only, full box",
-    images: ["https://picsum.photos/seed/canon-r6ii-1/600/600","https://picsum.photos/seed/canon-r6ii-2/600/600"] },
-
-  // MÀN HÌNH
-  { id: 14, category: "monitor", name: "Dell UltraSharp U2723QE 4K", brand: "Dell", price: 8990000, condition: 99, serial: "U2723QE-CN-7721", warranty: "6 tháng", international: false, note: "27\" 4K IPS, full box",
-    images: ["https://picsum.photos/seed/dell-u2723-1/600/600","https://picsum.photos/seed/dell-u2723-2/600/600"] },
-  { id: 15, category: "monitor", name: "LG 27GP850-B 2K 165Hz", brand: "LG", price: 6490000, condition: 98, serial: "LG27GP850-0034", warranty: "3 tháng", international: false, note: "Nano IPS gaming 165Hz",
-    images: ["https://picsum.photos/seed/lg-27gp850-1/600/600","https://picsum.photos/seed/lg-27gp850-2/600/600"] },
-
-  // CHUỘT
-  { id: 16, category: "mouse", name: "Logitech MX Master 3S", brand: "Logitech", price: 1990000, condition: 99, serial: "MX3S-2024-0123", warranty: "3 tháng", international: false, note: "Full box, kèm receiver",
-    images: ["https://picsum.photos/seed/mx-master-1/600/600","https://picsum.photos/seed/mx-master-2/600/600"] },
-  { id: 17, category: "mouse", name: "Razer DeathAdder V3 Pro", brand: "Razer", price: 2390000, condition: 97, serial: "RZ-DAV3P-8821", warranty: "3 tháng", international: false, note: "Chuột gaming không dây 63g",
-    images: ["https://picsum.photos/seed/razer-dav3-1/600/600","https://picsum.photos/seed/razer-dav3-2/600/600"] },
-
-  // BÀN PHÍM
-  { id: 18, category: "keyboard", name: "Keychron K8 Pro", brand: "Keychron", price: 2190000, condition: 98, serial: "K8PRO-VN-0021", warranty: "3 tháng", international: false, note: "Hotswap, Bluetooth, full box",
-    images: ["https://picsum.photos/seed/keychron-k8-1/600/600","https://picsum.photos/seed/keychron-k8-2/600/600"] },
-  { id: 19, category: "keyboard", name: "Akko 5075B Plus", brand: "Akko", price: 1290000, condition: 99, serial: "AKKO5075-0912", warranty: "3 tháng", international: false, note: "75% gasket, kèm switch lube",
-    images: ["https://picsum.photos/seed/akko-5075-1/600/600","https://picsum.photos/seed/akko-5075-2/600/600"] },
-
-  // TAI NGHE
-  { id: 20, category: "headphone", name: "Sony WH-1000XM5", brand: "Sony", price: 5490000, condition: 98, serial: "WH1000XM5-0231", warranty: "3 tháng", international: false, note: "Full box, chống ồn đỉnh",
-    images: ["https://picsum.photos/seed/sony-xm5-1/600/600","https://picsum.photos/seed/sony-xm5-2/600/600"] },
-  { id: 21, category: "headphone", name: "Apple AirPods Pro 2", brand: "Apple", price: 4290000, condition: 97, serial: "APP2-2024-8821", warranty: "3 tháng", international: false, note: "USB-C, full box",
-    images: ["https://picsum.photos/seed/airpods-pro2-1/600/600","https://picsum.photos/seed/airpods-pro2-2/600/600"] }
-];
 
 // ===== DOM =====
 const productsSection = document.getElementById("products");
@@ -407,27 +349,47 @@ function openModal(p) {
   const images = getImages(p);
   const catMeta = CATEGORIES[p.category] || { icon: "📦", label: "Khác" };
   const sLabel = serialLabel(p.category);
+  const specs = p.specs || {};
+  const cfg = SPECS_CONFIG[p.category] || [];
+
+  const specsHTML = cfg
+    .filter(s => specs[s.key])
+    .map(s => `<div class="modal-row"><span>${esc(s.label)}</span><strong>${esc(specs[s.key])}</strong></div>`)
+    .join("");
 
   modalBody.innerHTML = `
     <h2 id="modalTitle">${esc(p.name)}</h2>
+
     <div class="gallery">
       <div class="gallery-main">
-        <img id="modalMainImage" src="${images[0]}" alt="${p.name}">
+        <img id="modalMainImage" src="${images[0]}" alt="${esc(p.name)}">
       </div>
       <div class="gallery-thumbs">
         ${images.map((src, i) => `
-          <img src="${src}" alt="${p.name} - ảnh ${i + 1}"
+          <img src="${src}" alt="${esc(p.name)} - ảnh ${i + 1}"
                class="thumb ${i === 0 ? "active" : ""}" data-index="${i}">
         `).join("")}
       </div>
     </div>
-    <div class="modal-row"><span>Loại</span><strong>${catMeta.label}</strong></div>
-    <div class="modal-row"><span>Hãng</span><strong>${p.brand}</strong></div>
-    <div class="modal-row"><span>Tình trạng</span><strong>${p.condition}%</strong></div>
-    <div class="modal-row"><span>${sLabel}</span><strong>${p.serial}</strong></div>
-    <div class="modal-row"><span>Bảo hành</span><strong>${p.warranty}</strong></div>
-    <div class="modal-row"><span>Xuất xứ</span><strong>${p.international ? "Quốc tế" : "Chính hãng"}</strong></div>
-    <div class="modal-row"><span>Ghi chú</span><strong>${p.note}</strong></div>
+
+    <div class="modal-section">
+      <div class="modal-section-title">Thông tin cơ bản</div>
+      <div class="modal-row"><span>Loại</span><strong>${catMeta.label}</strong></div>
+      <div class="modal-row"><span>Hãng</span><strong>${esc(p.brand)}</strong></div>
+      <div class="modal-row"><span>Tình trạng</span><strong>${p.condition}%</strong></div>
+      <div class="modal-row"><span>${sLabel}</span><strong>${esc(p.serial || "—")}</strong></div>
+      <div class="modal-row"><span>Bảo hành</span><strong>${esc(p.warranty)}</strong></div>
+      <div class="modal-row"><span>Xuất xứ</span><strong>${p.international ? "Quốc tế" : "Chính hãng"}</strong></div>
+    </div>
+
+    ${specsHTML ? `
+      <div class="modal-section">
+        <div class="modal-section-title">Cấu hình / Thông số kỹ thuật</div>
+        ${specsHTML}
+      </div>
+    ` : ""}
+
+    <div class="modal-row"><span>Ghi chú</span><strong>${esc(p.note)}</strong></div>
     <div class="modal-price">${formatPrice(p.price)}</div>
     <button class="btn btn-zalo" style="width:100%;padding:12px;"
             data-action="modal-buy" data-id="${p.id}">Chat Zalo để đặt mua</button>
