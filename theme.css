@@ -268,3 +268,47 @@ h1, h2, h3, .product-price, .modal-price, .show-price { font-family: var(--displ
 .footer-social svg { width: 18px; height: 18px; }
 .footer-social a:nth-child(1):hover { background: #1877f2; color: #fff; }
 .footer-social a:nth-child(2):hover { background: var(--zalo); color: #fff; }
+/* ===== MODAL SECTION (specs theo loại) ===== */
+.modal-section {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: var(--brand-50);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+[data-theme="dark"] .modal-section { background: #16291f; }
+.modal-section-title {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-700);
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+[data-theme="dark"] .modal-section-title { color: var(--gold); }
+.modal-section .modal-row {
+  border-bottom: 0;
+  padding: 6px 0;
+  font-size: 14px;
+  gap: 12px;
+}
+.modal-section .modal-row:last-child { padding-bottom: 0; }
+.modal-section .modal-row span:first-child {
+  flex-shrink: 0;
+  color: var(--muted);
+  min-width: 90px;
+}
+.modal-section .modal-row strong {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+  word-break: break-word;
+}
+@media (max-width: 480px) {
+  .modal-section { padding: 12px; margin: 14px 0; }
+  .modal-section .modal-row { font-size: 13px; padding: 5px 0; gap: 8px; }
+  .modal-section .modal-row span:first-child { min-width: 75px; font-size: 12px; }
+}
