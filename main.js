@@ -95,7 +95,7 @@ function renderProductCard(p) {
       <div class="product-info">
         <span class="product-cat">${catMeta.label}</span>
         <div class="product-name">${esc(p.name)}</div>
-        <div class="product-meta">${sLabel}: ${p.serial}</div>
+        <div class="product-meta">${sLabel}: ${p.serial || "—"}</div>
         <div class="product-meta">BH: ${p.warranty}</div>
         <div class="product-price">${formatPrice(p.price)}</div>
         <div class="product-actions">
@@ -194,6 +194,8 @@ function enterCategory(cat) {
   isExpanded = false;
   searchInput.value = "";
   brandFilter.value = "all";
+  const pf = document.getElementById("priceFilter"); if (pf) pf.value = "all";
+  const cf = document.getElementById("conditionFilter"); if (cf) cf.value = "all";
   sortFilter.value = "default";
 
   setView("list");
@@ -209,6 +211,8 @@ function goHome() {
   isExpanded = false;
   searchInput.value = "";
   brandFilter.value = "all";
+  const pf = document.getElementById("priceFilter"); if (pf) pf.value = "all";
+  const cf = document.getElementById("conditionFilter"); if (cf) cf.value = "all";
   sortFilter.value = "default";
 
   setView("home");
@@ -268,7 +272,24 @@ function applyFilters() {
   if (brandFilter.value !== "all") {
     list = list.filter(p => p.brand === brandFilter.value);
   }
+    if (brandFilter.value !== "all") {
+    list = list.filter(p => p.brand === brandFilter.value);
+  }
 
+  // ⚡ Bộ lọc nâng cao (giá + tình trạng)
+  const priceFilter = document.getElementById("priceFilter");
+  if (priceFilter && priceFilter.value !== "all") {
+    const [minS, maxS] = priceFilter.value.split("-");
+    const min = minS ? Number(minS) : 0;
+    const max = maxS ? Number(maxS) : Infinity;
+    list = list.filter(p => p.price >= min && (max === Infinity || p.price <= max));
+  }
+
+  const conditionFilter = document.getElementById("conditionFilter");
+  if (conditionFilter && conditionFilter.value !== "all") {
+    const minCond = Number(conditionFilter.value);
+    list = list.filter(p => p.condition >= minCond);
+  }
   switch (sortFilter.value) {
     case "price-asc":      list.sort((a, b) => a.price - b.price); break;
     case "price-desc":     list.sort((a, b) => b.price - a.price); break;
