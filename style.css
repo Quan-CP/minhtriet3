@@ -10,8 +10,8 @@
   --line: #dbe3de;
   --bg: #f4f6f5;
   --surface: #fff;
-  --gold: #ffb81c;
-  --gold-dark: #f0a500;
+  --gold: #e8c77a;
+  --gold-dark: #d4ad55;
   --zalo: #0068ff;
   --zalo-dark: #0052cc;
   --warn-bg: #fff2d4;
@@ -75,7 +75,7 @@ section[id], footer[id] { scroll-margin-top: 84px; }
 
 /* ===== BANNER ===== */
 .banner { margin: 40px auto 32px; }
-.banner-slider { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 8; background: var(--brand-100); box-shadow: var(--shadow-md); user-select: none; }
+.banner-slider { position: relative; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16/8; background: var(--brand-100); box-shadow: var(--shadow-md); user-select: none; }
 .banner-track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
 .banner-slide { flex: 0 0 100%; height: 100%; position: relative; overflow: hidden; }
 .banner-slide img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
