@@ -1,0 +1,399 @@
+/* =========================================================
+   pro.css — tính năng thương mại điện tử chuyên nghiệp
+   Nạp SAU motion.css
+   ========================================================= */
+
+/* ========== ANNOUNCEMENT BAR ========== */
+.announce {
+  background: linear-gradient(90deg, #0a5c3e 0%, #033a27 100%);
+  color: #fff;
+  padding: 10px 0;
+  font-size: 13.5px;
+  position: relative;
+  z-index: 99;
+}
+.announce.hidden { display: none; }
+.announce-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  padding-right: 40px;
+  text-align: center;
+}
+.announce-text strong { color: var(--gold); font-weight: 700; }
+.announce-close {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  border: 0;
+  color: #fff;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+.announce-close:hover { background: rgba(255, 255, 255, 0.3); }
+
+/* ========== COMPARE BUTTON TRÊN CARD ========== */
+.compare-btn {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--brand-900);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: background 0.15s, color 0.15s, transform 0.2s;
+}
+.compare-btn:hover { transform: scale(1.08); }
+.compare-btn .icon { width: 18px; height: 18px; }
+.compare-btn.active { background: var(--brand-900); color: var(--gold); }
+
+/* ========== COMPARE BAR (bottom) ========== */
+.compare-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(120%);
+  z-index: 85;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(3, 58, 39, 0.28);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.compare-bar.show { transform: translateX(-50%) translateY(0); }
+.compare-thumbs { display: flex; gap: 8px; }
+.compare-thumb {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eaefec;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.compare-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.compare-thumb .thumb-x {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ff4757;
+  color: #fff;
+  border: 0;
+  font-size: 11px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-weight: 700;
+}
+.compare-thumb-empty {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.compare-bar-actions { display: flex; gap: 8px; margin-left: 4px; }
+.compare-clear {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.compare-clear:hover { color: #ff4757; border-color: #ff4757; }
+.compare-go {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--brand-900);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.compare-go:hover { background: var(--brand-700); }
+.compare-go:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ========== COMPARE MODAL (table) ========== */
+.compare-table-wrap { overflow-x: auto; margin: 0 -8px; padding: 0 8px; }
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 480px;
+}
+.compare-table th, .compare-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+  color: var(--ink);
+}
+.compare-table tbody th {
+  font-weight: 500;
+  color: var(--muted);
+  width: 130px;
+  white-space: nowrap;
+}
+.compare-table thead th {
+  vertical-align: bottom;
+  position: relative;
+  padding-bottom: 14px;
+}
+.compare-table thead th img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eaefec;
+  margin-bottom: 8px;
+  display: block;
+}
+.compare-table thead th strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 4px;
+}
+.compare-table .compare-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff4757;
+  color: #fff;
+  border: 0;
+  font-size: 11px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.compare-table td { font-weight: 600; }
+.compare-table .price-row td { color: var(--brand-700); font-weight: 800; font-size: 16px; }
+[data-theme="dark"] .compare-table .price-row td { color: var(--gold); }
+
+/* ========== RELATED PRODUCTS trong modal ========== */
+.related-section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.related-title {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.related-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.related-item:hover { border-color: var(--brand-700); transform: translateY(-2px); }
+.related-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #eaefec;
+}
+.related-item span {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.related-item strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand-700);
+}
+[data-theme="dark"] .related-item strong { color: var(--gold); }
+
+/* ========== BREADCRUMB trong modal ========== */
+.modal-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.modal-breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.modal-breadcrumb a:hover { color: var(--brand-700); }
+[data-theme="dark"] .modal-breadcrumb a:hover { color: var(--gold); }
+.modal-breadcrumb span[aria-current] { color: var(--ink); font-weight: 600; }
+.modal-breadcrumb .sep { color: var(--line); }
+
+/* ========== NEWSLETTER ========== */
+.newsletter-band {
+  background: linear-gradient(135deg, #0a5c3e, #033a27);
+  padding: 36px 0;
+  margin-top: 0;
+}
+.newsletter-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.newsletter-inner h3 {
+  font-family: var(--display);
+  color: #fff;
+  font-size: 22px;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+.newsletter-inner p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  margin: 0;
+}
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 280px;
+  max-width: 420px;
+}
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 15px;
+  outline: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.newsletter-form input::placeholder { color: rgba(255, 255, 255, 0.6); }
+.newsletter-form input:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--gold);
+}
+.newsletter-form button {
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--gold);
+  color: var(--brand-900);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.newsletter-form button:hover { background: #fff; }
+
+/* ========== FILTER ROW extra selects ========== */
+/* Giữ nguyên style của .list-only đã có */
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .compare-bar { padding: 8px 10px; gap: 10px; }
+  .compare-thumb, .compare-thumb-empty { width: 42px; height: 42px; }
+  .compare-clear { padding: 7px 12px; font-size: 12px; }
+  .compare-go { padding: 8px 14px; font-size: 12px; }
+  .related-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}
+@media (max-width: 640px) {
+  .announce { font-size: 12px; padding: 8px 0; }
+  .announce-inner { padding-right: 32px; gap: 8px; }
+  .announce-close { width: 22px; height: 22px; }
+  .compare-btn { width: 34px; height: 34px; bottom: 8px; left: 8px; }
+  .compare-btn .icon { width: 16px; height: 16px; }
+  .compare-bar {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    right: 10px;
+    transform: translateY(120%);
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .compare-bar.show { transform: translateY(0); }
+  .compare-thumb, .compare-thumb-empty { width: 38px; height: 38px; }
+  .compare-bar-actions { gap: 6px; }
+  .compare-clear { display: none; }
+  .compare-go { padding: 8px 12px; font-size: 12px; }
+  .compare-table tbody th { width: 100px; font-size: 12.5px; }
+  .compare-table th, .compare-table td { padding: 10px 6px; font-size: 13px; }
+  .newsletter-band { padding: 28px 0; }
+  .newsletter-inner h3 { font-size: 18px; }
+  .newsletter-inner p { font-size: 13px; }
+  .newsletter-form { width: 100%; }
+  .related-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .related-section { margin-top: 16px; padding-top: 14px; }
+}
+@media (max-width: 380px) {
+  .compare-thumb, .compare-thumb-empty { width: 34px; height: 34px; }
+  .compare-go { padding: 7px 10px; font-size: 11px; }
+}
